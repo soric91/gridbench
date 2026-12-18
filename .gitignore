@@ -1,0 +1,17 @@
+# dependencias y builds
+node_modules/
+frontend/dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# datos locales del simulador (escenario guardado, archivos .gbsim)
+backend/data/
+*.gbsim
+*.log
+
+# documentos de fabricantes: no se redistribuyen
+*.doc
+*.pdf

@@ -1,0 +1,42 @@
+# GridBench — un contenedor: UI + API (8095) + un servidor Modbus por equipo (TCP 5021+).
+# Red "host": los puertos Modbus se crean en caliente al agregar equipos, así quedan
+# accesibles desde la LAN sin mapear rangos (Linux).
+services:
+  gridbench:
+    build: .
+    image: gridbench:latest
+    container_name: gridbench
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      GRIDBENCH_PORT: "8095"
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]     # puertos Modbus < 1024 (p. ej. 502)
+    security_opt: [no-new-privileges:false]
+    volumes:
+      - gridbench-data:/data          # escenario (barrajes, medidores, inversores)
+      # Puertos serie en caliente: /dev del host montado aparte (no pisa el /dev del
+      # contenedor). Un adaptador conectado con el contenedor ya corriendo aparece al
+      # instante en /hostdev/ttyUSB0 y /hostdev/serial/by-id/... → UI «Comunicaciones».
+      - /dev:/hostdev:ro
+    # Permiso de abrir SOLO puertos serie (el resto de dispositivos sigue bloqueado):
+    device_cgroup_rules:
+      - 'c 188:* rmw'                # /dev/ttyUSB*  (FTDI, CH340, CP210x, PL2303)
+      - 'c 166:* rmw'                # /dev/ttyACM*  (CDC-ACM, algunos conversores/PLC)
+      - 'c 204:* rmw'                # /dev/ttyAMA*  (UART ARM / Raspberry)
+      - 'c 4:64 rmw'                 # /dev/ttyS0…S3 (UART de placa / tarjeta PCI)
+      - 'c 4:65 rmw'
+      - 'c 4:66 rmw'
+      - 'c 4:67 rmw'
+      # No se habilitan tty0…63 (consolas, major 4 minor 0–63) ni /dev/tty, ptmx (major 5):
+      # escribir en consolas del host sería un riesgo.
+    # IPs de escucha TCP: cualquier IP del host (red "host"). Para crear un segmento:
+    #   sudo scripts/net-segment.sh dummy gridbench0 10.50.0.1/24
+    mem_limit: 256m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  gridbench-data:

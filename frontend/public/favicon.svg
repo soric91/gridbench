@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>GridBench</title>
+  <rect width="64" height="64" rx="14" fill="#f59e0b"/>
+  <g fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- busbar + two feeders with breakers (single-line) -->
+    <path d="M12 15h40"/>
+    <path d="M17 15v9M47 15v9"/>
+    <rect x="13" y="24" width="8" height="8" rx="1.5"/>
+    <rect x="43" y="24" width="8" height="8" rx="1.5"/>
+    <path d="M17 32v18M47 32v18"/>
+  </g>
+  <!-- energy bolt -->
+  <path d="M35 20 24 38h8l-3 14 12-19h-8l3-13z" fill="#0f172a"/>
+</svg>

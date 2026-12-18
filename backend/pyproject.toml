@@ -1,0 +1,37 @@
+[project]
+name = "gridbench"
+version = "0.1.0"
+description = "Simulador de planta FV: inversores y medidores Modbus TCP/RTU con barraje, clima y reloj"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "soric91" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "cryptography>=51.0.1",
+    "fastapi>=0.165.2",
+    "pydantic>=2.14.4",
+    "pymodbus>=3.16.3",
+    "pyserial>=3.5",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+gridbench = "gridbench.api.app:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
